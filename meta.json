@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "source": "https://jdnozpr0zs2k.app.qmuse.pub",
+  "releaseId": "69439664e77140eb",
+  "dataUpdated": "2026-12-23T09:48:35+08:00",
+  "generatedFrom": "QMuse 发布投影（默认口径）",
+  "tables": [
+    {
+      "name": "定价行情",
+      "count": 1688,
+      "countDeclared": 1688,
+      "note": "统一计价口径：人民币 / 百万 tokens ｜ 数据更新 2026-12-22",
+      "columns": [
+        {
+          "name": "供应商",
+          "type": "enum"
+        },
+        {
+          "name": "模型",
+          "type": "text",
+          "description": "站内统一展示名，唯一标准源＝模型信息.模型；AI 首次复述、报告、工具参数和跨供应商比价必须逐字使用本列。同一模型旧展示名由 canonical_model_display() 收敛，API ID 不随本列改写。"
+        },
+        {
+          "name": "官方自营",
+          "type": "text",
+          "description": "✓=该行供应商即模型发布方自营渠道（官方，如智谱BigModel 售 GLM、Kimi 售 Kimi、火山售豆包、腾讯售混元）；✗=第三方托管/转售（OpenCode/OpenDesign/硅基流动/Ollama Cloud 等纯渠道，或火山售 Kimi、腾讯售 GLM 等跨品牌托管行）。用户说「官方套餐/官方」时按本列 ✓ 筛选"
+        },
+        {
+          "name": "官网",
+          "type": "link"
+        },
+        {
+          "name": "热门",
+          "type": "formula",
+          "description": "热门模型标记（★＝在热门名单；名单维护于「模型信息」表，唯一维护者=用户，改名单本列即时联动）。",
+          "formula": "(SELECT CASE WHEN m.\"热门\" = 1 THEN '★' END FROM \"p_模型信息\" m WHERE UPPER(m.\"模型\") = UPPER(p.\"模型\"))"
+        },
+        {
+          "name": "套餐",
+          "type": "text",
+          "description": "订阅套餐档位；按量行记「按量付费」。"
+        },
+        {
+          "name": "计费周期",
+          "type": "text",
+          "description": "订阅行的计费周期（包月/包季/包年）；按量/免费行为空。"
+        },
+        {
+          "name": "每月实付",
+          "type": "formula",
+          "description": "单位：元/月；口径：订阅行＝月费（美元计价乘口径汇率），按量/免费行＝0。",
+          "formula": "(CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0)"
+        },
+        {
+          "name": "综合单价",
+          "type": "formula",
+          "description": "单位：元/百万 token；口径：按口径参数加权的实付价，订阅行＝每月实付×加权率，按量行＝汇率×加权率。",
+          "formula": "((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0)))"
+        },
+        {
+          "name": "倍率",
+          "type": "formula",
+          "description": "倍；口径：该模型官方 API 综合单价 ÷ 本行综合单价（同口径参数实时算），同样价钱相当于官方 API 几倍用量；同条件档对比（峰对峰/谷对谷），渠道行无分档时按官方低价档保守计；「—」＝免费行或该模型暂无官方按量目录价；官方自营按量行恒为 1.0×。",
+          "formula": "(SELECT ((CASE WHEN p2.\"模式\" = '订阅' THEN (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p2.\"原币每月实付\", 0) ELSE (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p2.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) FROM \"p_定价行情\" p2 WHERE CAST(p2.\"编号\" AS INTEGER) = CAST(p.\"官方锚编号\" AS INTEGER)) / NULLIF(((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))), 0)"
+        },
+        {
+          "name": "同模型排名",
+          "type": "formula",
+          "description": "同一模型跨供应商按综合单价升序排名；1＝全网最便宜（第 1 名绿字）。",
+          "formula": "(SELECT COUNT(*) FROM \"p_定价行情\" p2 WHERE UPPER(p2.\"模型\") = UPPER(p.\"模型\") AND ((CASE WHEN p2.\"模式\" = '订阅' THEN (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p2.\"原币每月实付\", 0) ELSE (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p2.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) < ((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0)))) + 1"
+        },
+        {
+          "name": "性价比",
+          "type": "formula",
+          "description": "单位：%；口径：评分对比 ÷ 价格对比，≥100 表示单位价格买到更多能力（绿字）。",
+          "formula": "(CASE WHEN (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = p.\"模型\") IS NULL OR (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = p.\"模型\") = 0 THEN NULL ELSE (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = p.\"模型\") * 1.0 / (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = (SELECT p2.\"模型\" FROM \"p_定价行情\" p2 WHERE CAST(p2.\"编号\" AS INTEGER) = (SELECT CAST(\"值\" AS INTEGER) FROM \"u_口径\" WHERE \"键\" = '基准编号'))) END) / NULLIF(((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) / NULLIF((SELECT ((CASE WHEN p2.\"模式\" = '订阅' THEN (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p2.\"原币每月实付\", 0) ELSE (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p2.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) FROM \"p_定价行情\" p2 WHERE CAST(p2.\"编号\" AS INTEGER) = (SELECT CAST(\"值\" AS INTEGER) FROM \"u_口径\" WHERE \"键\" = '基准编号')), 0), 0) * 100.0"
+        },
+        {
+          "name": "价格对比",
+          "type": "formula",
+          "description": "单位：%；口径：本行综合单价 ÷ 基准行综合单价 ×100，基准行=100，低于 100 比基准便宜。",
+          "formula": "((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) / NULLIF((SELECT ((CASE WHEN p2.\"模式\" = '订阅' THEN (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p2.\"原币每月实付\", 0) ELSE (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p2.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) FROM \"p_定价行情\" p2 WHERE CAST(p2.\"编号\" AS INTEGER) = (SELECT CAST(\"值\" AS INTEGER) FROM \"u_口径\" WHERE \"键\" = '基准编号')), 0) * 100.0"
+        },
+        {
+          "name": "评分对比",
+          "type": "formula",
+          "description": "单位：%；口径：本行所选评分基准分数 ÷ 基准模型分数 ×100。",
+          "formula": "(CASE WHEN (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = p.\"模型\") IS NULL OR (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = p.\"模型\") = 0 THEN NULL ELSE (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = p.\"模型\") * 100.0 / (SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = (SELECT p2.\"模型\" FROM \"p_定价行情\" p2 WHERE CAST(p2.\"编号\" AS INTEGER) = (SELECT CAST(\"值\" AS INTEGER) FROM \"u_口径\" WHERE \"键\" = '基准编号'))) END)"
+        },
+        {
+          "name": "当前项分数",
+          "type": "formula",
+          "description": "口径「评分基准」所选测评项的绝对分（LMArena 为 Elo 分，AIHOT评分 为共识分，其余为 %）。",
+          "formula": "(SELECT CASE (SELECT CAST(\"值\" AS TEXT) FROM \"u_口径\" WHERE \"键\" = '评分基准') WHEN 'AIHOT评分' THEN m.\"AIHOT评分\" WHEN 'LMArena' THEN m.\"LMArena\" WHEN 'AA智能指数' THEN m.\"AA智能指数\" WHEN 'SWEBench' THEN m.\"SWEBench\" WHEN 'AIME2025' THEN m.\"AIME2025\" WHEN 'GPQA_D' THEN m.\"GPQA_D\" WHEN 'MMMU' THEN m.\"MMMU\" ELSE NULL END FROM \"p_模型信息\" m WHERE m.\"模型\" = p.\"模型\")"
+        },
+        {
+          "name": "输入单价",
+          "type": "formula",
+          "description": "单位：元/百万 token；订阅行＝每月实付×原币输入单价，按量行＝汇率×原币输入单价。",
+          "formula": "(CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * IFNULL(p.\"原币输入单价\", 0)"
+        },
+        {
+          "name": "输出单价",
+          "type": "formula",
+          "description": "单位：元/百万 token；订阅行＝每月实付×原币输出单价，按量行＝汇率×原币输出单价。",
+          "formula": "(CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * IFNULL(p.\"原币输出单价\", 0)"
+        },
+        {
+          "name": "缓存输入单价",
+          "type": "formula",
+          "description": "单位：元/百万 token；订阅行＝每月实付×原币缓存单价，按量行＝汇率×原币缓存单价。",
+          "formula": "(CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * IFNULL(p.\"原币缓存单价\", 0)"
+        },
+        {
+          "name": "缓存写入单价",
+          "type": "formula",
+          "description": "单位：元/百万 token；订阅行＝每月实付×原币写入单价，按量行＝汇率×原币写入单价。",
+          "formula": "(CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * IFNULL(p.\"原币写入单价\", 0)"
+        },
+        {
+          "name": "最高可用额度",
+          "type": "formula",
+          "description": "单位：百万 token/月；口径：订阅行＝每月实付 ÷ 综合单价，月额度按当前口径能跑的 token 数。",
+          "formula": "(CASE WHEN p.\"模式\" = '订阅' AND ((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) > 0 THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) / ((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) ELSE NULL END)"
+        },
+        {
+          "name": "可用时段",
+          "type": "text",
+          "description": "目录价常态执行时段（北京时间，HH:MM-HH:MM 双端含端点、多时段分号分隔、互补区间±1分钟）；限时活动覆盖见活动卡"
+        },
+        {
+          "name": "条件",
+          "type": "text",
+          "description": "计价条件：峰价/谷价（分时）、上下文分档、日间/夜间等。"
+        },
+        {
+          "name": "输入长度",
+          "type": "text",
+          "description": "本行单价适用的输入长度分档（token 数区间）；「不限」= 官方对该模型不分区间、全上下文统一单价——不是「支持无限长输入」，上下文上限见模型信息表的上下文列（2026-11-17 明确）"
+        },
+        {
+          "name": "常驻活动",
+          "type": "text",
+          "description": "长期有效的促销（无截止日，如 ZCode额外67折）；行价已含此折扣。"
+        },
+        {
+          "name": "限时活动",
+          "type": "text",
+          "description": "带截止日的限时促销（如首两月2.5折、限时系数折扣、9月限时折扣）；到期自动下线。"
+        },
+        {
+          "name": "官方锚编号",
+          "type": "number",
+          "description": "内部列：倍率列所用的官方按量锚行编号（空=该模型无官方按量目录价）；官方自营按量行锚=自身。仅作追溯，不参与比价。"
+        },
+        {
+          "name": "API ID",
+          "type": "text",
+          "description": "该供应商端点实际暴露的模型 ID（官方可查证值维护于产线 api_ids.json，未核证行为抓取原值）。**按供应商各自适配、不做统一**：同一模型在不同渠道的 ID 形态可不同（OpenAI 全小写 gpt-6.1-sol、OpenCode 写 Qwen4 Max、阿里写 qwen4-max）；统一的是「模型」列。调用接口时用本列，比价时用「模型」列（2026-11-17 用户裁定，本列已挪至最末）。"
+        },
+        {
+          "name": "原币缓存单价",
+          "type": "number",
+          "description": "单位：原币/百万 token；口径：原币种计价的缓存命中消耗——订阅行＝月费比例，按量行＝原币单价；通常不用本列，看「缓存输入单价」。"
+        },
+        {
+          "name": "原币输入单价",
+          "type": "number",
+          "description": "单位：原币/百万 token；口径：原币种计价的输入消耗——订阅行＝月费比例，按量行＝原币单价；通常不用本列，看「输入单价」。"
+        },
+        {
+          "name": "原币输出单价",
+          "type": "number",
+          "description": "单位：原币/百万 token；口径：原币种计价的输出消耗——订阅行＝月费比例，按量行＝原币单价；通常不用本列，看「输出单价」。"
+        },
+        {
+          "name": "原币写入单价",
+          "type": "number",
+          "description": "单位：原币/百万 token；口径：原币种计价的缓存写入消耗——订阅行＝月费比例，按量行＝原币单价；通常不用本列，看「缓存写入单价」。"
+        },
+        {
+          "name": "原币每月实付",
+          "type": "number",
+          "description": "单位：原币/月；口径：订阅月费原币值（美元行×口径汇率＝每月实付）；通常不用本列，看「每月实付」。"
+        },
+        {
+          "name": "计价币种",
+          "type": "text",
+          "description": "该行原币种：USD＝美元计价（价格×口径汇率折算），CNY＝人民币直接计价。"
+        },
+        {
+          "name": "模式",
+          "type": "text",
+          "description": "订阅 / 按量 / 免费三分类；决定派生列的金额乘数。"
+        },
+        {
+          "name": "链接",
+          "type": "formula",
+          "description": "官网列链接文字来源（派生常量列，值=「点击跳转」，默认隐藏）——引擎 linkLabel 暂需引用同表列，引擎支持字面量后退役。",
+          "formula": "(SELECT '点击跳转')"
+        },
+        {
+          "name": "模型键",
+          "type": "formula",
+          "formula": "LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(p.\"模型\", '-', ''), ' ', ''), '.', ''), '_', ''), '/', ''), '(', ''), ')', ''), '+', '')) || (SELECT '')"
+        },
+        {
+          "name": "编号",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "模型信息",
+      "count": 220,
+      "countDeclared": 220,
+      "note": null,
+      "columns": [
+        {
+          "name": "厂商",
+          "type": "enum",
+          "description": "厂商中文名（与定价行情同源维护）。"
+        },
+        {
+          "name": "总参数量",
+          "type": "number",
+          "description": "单位：B（十亿参数）；口径：模型总参数规模。"
+        },
+        {
+          "name": "激活参数量",
+          "type": "number",
+          "description": "单位：B；口径：MoE 每次推理激活的参数规模。"
+        },
+        {
+          "name": "参数口径",
+          "type": "text",
+          "description": "参数量口径备注（官方未披露/估计等）。"
+        },
+        {
+          "name": "最大上下文",
+          "type": "number",
+          "description": "单位：token（绝对值）；口径：上下文窗口大小。"
+        },
+        {
+          "name": "最大输出",
+          "type": "number",
+          "description": "单位：token（绝对值）；口径：单次最大输出长度。"
+        },
+        {
+          "name": "思考档位",
+          "type": "text",
+          "description": "官方思考档位参数原词，从小到大 / 连接（如 minimal/low/medium/high；官方枚举自带 off 如实带）；关=不支持思考；开=恒开不可关；关/开=可开关无档位；关闭靠独立开关的前置 关/；空=未核验。"
+        },
+        {
+          "name": "发布日期",
+          "type": "text",
+          "description": "官方发布日期（月粒度如实记录）。"
+        },
+        {
+          "name": "信息来源",
+          "type": "text",
+          "description": "规格与评分来源（分号分隔，超链指首源）。"
+        },
+        {
+          "name": "输入模态",
+          "type": "enum",
+          "description": "支持的输入模态，受控词表：原子 文|图|音|视|文件，组合以 / 分隔且按此顺序排列（如 文/图/音/视）；空=未核验。"
+        },
+        {
+          "name": "输出模态",
+          "type": "enum",
+          "description": "支持的输出模态，受控词表同输入模态（原子 文|图|音|视|文件，/ 分隔）；空=未核验。"
+        },
+        {
+          "name": "工具调用",
+          "type": "enum",
+          "description": "是否支持工具调用：✓=支持、✗=不支持；空=未核验。"
+        },
+        {
+          "name": "JSON模式",
+          "type": "enum",
+          "description": "是否支持 JSON 输出模式：✓=支持、✗=不支持；空=未核验。"
+        },
+        {
+          "name": "LMArena",
+          "type": "number",
+          "description": "lmarena.ai 盲测 Elo（快照性质）。"
+        },
+        {
+          "name": "AA智能指数",
+          "type": "number",
+          "description": "artificialanalysis.ai 智能指数 0-100。"
+        },
+        {
+          "name": "SWEBench",
+          "type": "number",
+          "description": "单位：%；口径：软件工程基准，500 题真实 GitHub issue 修复通过率（优先 Vals.ai 独立测评）。"
+        },
+        {
+          "name": "AIME2025",
+          "type": "number",
+          "description": "单位：%；口径：竞赛数学 pass@1，高难多步推理（官方已换代，新模型多留空）。"
+        },
+        {
+          "name": "GPQA_D",
+          "type": "number",
+          "description": "单位：%；口径：研究生级科学选择题准确率（Diamond 子集）。"
+        },
+        {
+          "name": "MMMU",
+          "type": "number",
+          "description": "单位：%；口径：多学科图文题准确率，仅视觉模型适用。"
+        },
+        {
+          "name": "测评口径说明",
+          "type": "text",
+          "description": "评分口径与来源备注。"
+        },
+        {
+          "name": "核验日",
+          "type": "text",
+          "description": "信息最后核验日期。"
+        },
+        {
+          "name": "备注",
+          "type": "text",
+          "description": "其他备注。"
+        },
+        {
+          "name": "热门",
+          "type": "bool",
+          "description": "重点模型标记（名单唯一维护者=用户；产线只报告不改动）。"
+        },
+        {
+          "name": "AIHOT评分",
+          "type": "number",
+          "description": "aihot.news 共识评分（评分基准默认源）：53 项第三方实测×15 家机构加权，厂商自报不计；50 分=参照模型平均水平，每 15 分约一个标准差，非百分比；空=榜单未收录。"
+        },
+        {
+          "name": "模型键",
+          "type": "formula",
+          "formula": "LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(p.\"模型\", '-', ''), ' ', ''), '.', ''), '_', ''), '/', ''), '(', ''), ')', ''), '+', '')) || (SELECT '')"
+        },
+        {
+          "name": "模型",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "口径",
+      "count": 5,
+      "countDeclared": 5,
+      "note": null,
+      "columns": [
+        {
+          "name": "标签",
+          "type": "text"
+        },
+        {
+          "name": "控件",
+          "type": "text"
+        },
+        {
+          "name": "选项",
+          "type": "text"
+        },
+        {
+          "name": "值",
+          "type": "text"
+        },
+        {
+          "name": "范围",
+          "type": "text"
+        },
+        {
+          "name": "引用表",
+          "type": "text"
+        },
+        {
+          "name": "引用列",
+          "type": "text"
+        },
+        {
+          "name": "小数位",
+          "type": "text"
+        },
+        {
+          "name": "键",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "活动",
+      "count": 27,
+      "countDeclared": 27,
+      "note": null,
+      "columns": [
+        {
+          "name": "供应商",
+          "type": "text"
+        },
+        {
+          "name": "开始日期",
+          "type": "text"
+        },
+        {
+          "name": "结束日期",
+          "type": "text"
+        },
+        {
+          "name": "内容摘要",
+          "type": "text"
+        },
+        {
+          "name": "筛选表达式",
+          "type": "text"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        },
+        {
+          "name": "卡内文案",
+          "type": "text"
+        },
+        {
+          "name": "活动名",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "数据为整理快照，非实时报价；下单前以供应商官网为准。"
+}
