@@ -3,7 +3,7 @@
 TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照（数据截至 **2026-12-23**）。
 
 - 网站：https://jdnozpr0zs2k.app.qmuse.pub
-- 数据版本：`742fd730f5f25b6f` · 更新时间：`2026-12-23T14:19:46+08:00`
+- 数据版本：`ca244cd845db53ae` · 更新时间：`2026-12-23T14:39:27+08:00`
 - 更新频率：跟随站点数据更新（通常每日），每次同步打一个 tag。
 - 在线静态接口（QMuse 静态域，开放 CORS）：`https://jdnozpr0zs2k.app.qmuse.pub/data/open/<表名>.json`、`https://jdnozpr0zs2k.app.qmuse.pub/data/open/meta.json`
 
@@ -34,7 +34,9 @@ curl -s https://jdnozpr0zs2k.app.qmuse.pub/data/open/定价行情.json
 curl -s https://raw.githubusercontent.com/agarena/tokenbuddy-data/main/data/定价行情.json
 ```
 
-也可以直接拉取固定版本（tag 见 Releases），或用 jsDelivr 加速：
+也可以直接拉取固定版本（tag 见 Tags/Releases）：
+`https://raw.githubusercontent.com/agarena/tokenbuddy-data/<tag>/data/定价行情.json`
+jsDelivr 加速当前使用 `@main`（非语义化 tag 在 jsDelivr 上可能解析失败）：
 `https://cdn.jsdelivr.net/gh/agarena/tokenbuddy-data@main/data/定价行情.json`
 
 ## 字段说明
