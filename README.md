@@ -3,7 +3,7 @@
 TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照（数据截至 **2026-12-23**）。
 
 - 网站：https://jdnozpr0zs2k.app.qmuse.pub
-- 数据版本：`486af2b03f9401ed` · 更新时间：`2026-12-23T13:02:43+08:00`
+- 数据版本：`a2b254a6413e7b62` · 更新时间：`2026-12-23T13:25:37+08:00`
 - 更新频率：跟随站点数据更新（通常每日），每次同步打一个 tag。
 - 在线静态接口（QMuse 静态域，开放 CORS）：`https://jdnozpr0zs2k.app.qmuse.pub/data/open/<表名>.json`、`https://jdnozpr0zs2k.app.qmuse.pub/data/open/meta.json`
 
@@ -16,7 +16,7 @@ TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照�
 | 口径 | 5 | [`data/口径.json`](data/口径.json) | [`data/口径.csv`](data/口径.csv) |
 | 活动 | 27 | [`data/活动.json`](data/活动.json) | [`data/活动.csv`](data/活动.csv) |
 
-字段清单与类型见 [`meta.json`](meta.json)。JSON 为列名即键的对象数组；CSV 为 UTF-8 带 BOM，可直接用 Excel 打开。
+字段清单与类型见 [`meta.json`](meta.json)。表 JSON 结构为 `{dataUpdated, releaseId, table, count, rows}`，`rows` 为对象数组（键即列名）；CSV 为 UTF-8 带 BOM，可直接用 Excel 打开。
 
 ## 口径与派生字段
 
