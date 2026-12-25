@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "https://jdnozpr0zs2k.app.qmuse.pub",
-  "releaseId": "1be4ad5f1ad0b453",
-  "dataUpdated": "2026-12-24T12:38:06+08:00",
+  "releaseId": "ba2a0e622aba2210",
+  "dataUpdated": "2026-12-25T13:32:04+08:00",
   "generatedFrom": "QMuse 发布投影（默认口径）",
   "tables": [
     {
@@ -82,6 +82,37 @@
           "formula": "((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) / NULLIF((SELECT ((CASE WHEN p2.\"模式\" = '订阅' THEN (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p2.\"原币每月实付\", 0) ELSE (CASE WHEN p2.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p2.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p2.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) FROM \"p_定价行情\" p2 WHERE CAST(p2.\"编号\" AS INTEGER) = (SELECT CAST(\"值\" AS INTEGER) FROM \"u_口径\" WHERE \"键\" = '基准编号')), 0) * 100.0"
         },
         {
+          "name": "最高可用额度",
+          "type": "formula",
+          "description": "单位：百万 token/月；口径：订阅行＝每月实付 ÷ 综合单价，月额度按当前口径能跑的 token 数。",
+          "formula": "(CASE WHEN p.\"模式\" = '订阅' AND ((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) > 0 THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) / ((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) ELSE NULL END)"
+        },
+        {
+          "name": "可用时段",
+          "type": "text",
+          "description": "目录价常态执行时段（北京时间，HH:MM-HH:MM 双端含端点、多时段分号分隔、互补区间±1分钟）；限时活动覆盖见活动卡"
+        },
+        {
+          "name": "条件",
+          "type": "text",
+          "description": "计价条件：峰价/谷价（分时）、上下文分档、日间/夜间等。"
+        },
+        {
+          "name": "输入长度",
+          "type": "text",
+          "description": "本行单价适用的输入长度分档（token 数区间）；「不限」= 官方对该模型不分区间、全上下文统一单价——不是「支持无限长输入」，上下文上限见模型信息表的上下文列（2026-11-17 明确）"
+        },
+        {
+          "name": "常驻活动",
+          "type": "text",
+          "description": "长期有效的促销（无截止日，如 ZCode额外67折）；行价已含此折扣。"
+        },
+        {
+          "name": "限时活动",
+          "type": "text",
+          "description": "带截止日的限时促销（如首两月2.5折、限时系数折扣、9月限时折扣）；到期自动下线。"
+        },
+        {
           "name": "评分对比",
           "type": "formula",
           "description": "单位：%；口径：本行所选评分基准分数 ÷ 基准模型分数 ×100。",
@@ -116,37 +147,6 @@
           "type": "formula",
           "description": "单位：元/百万 token；订阅行＝每月实付×原币写入单价，按量行＝汇率×原币写入单价。",
           "formula": "(CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * IFNULL(p.\"原币写入单价\", 0)"
-        },
-        {
-          "name": "最高可用额度",
-          "type": "formula",
-          "description": "单位：百万 token/月；口径：订阅行＝每月实付 ÷ 综合单价，月额度按当前口径能跑的 token 数。",
-          "formula": "(CASE WHEN p.\"模式\" = '订阅' AND ((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) > 0 THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) / ((CASE WHEN p.\"模式\" = '订阅' THEN (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) * IFNULL(p.\"原币每月实付\", 0) ELSE (CASE WHEN p.\"计价币种\" = 'USD' THEN (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '汇率') ELSE 1 END) END) * (IFNULL(p.\"原币输入单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币缓存单价\", 0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0) * ((SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '缓存命中率') / 100.0) + IFNULL(p.\"原币输出单价\", 0) * (1.0 - (SELECT CAST(\"值\" AS REAL) FROM \"u_口径\" WHERE \"键\" = '输入占比') / 100.0))) ELSE NULL END)"
-        },
-        {
-          "name": "可用时段",
-          "type": "text",
-          "description": "目录价常态执行时段（北京时间，HH:MM-HH:MM 双端含端点、多时段分号分隔、互补区间±1分钟）；限时活动覆盖见活动卡"
-        },
-        {
-          "name": "条件",
-          "type": "text",
-          "description": "计价条件：峰价/谷价（分时）、上下文分档、日间/夜间等。"
-        },
-        {
-          "name": "输入长度",
-          "type": "text",
-          "description": "本行单价适用的输入长度分档（token 数区间）；「不限」= 官方对该模型不分区间、全上下文统一单价——不是「支持无限长输入」，上下文上限见模型信息表的上下文列（2026-11-17 明确）"
-        },
-        {
-          "name": "常驻活动",
-          "type": "text",
-          "description": "长期有效的促销（无截止日，如 ZCode额外67折）；行价已含此折扣。"
-        },
-        {
-          "name": "限时活动",
-          "type": "text",
-          "description": "带截止日的限时促销（如首两月2.5折、限时系数折扣、9月限时折扣）；到期自动下线。"
         },
         {
           "name": "官方锚编号",
