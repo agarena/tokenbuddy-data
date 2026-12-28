@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "source": "https://jdnozpr0zs2k.app.qmuse.pub",
-  "releaseId": "8c20efda04227fea",
-  "dataUpdated": "2026-12-26T10:49:03+08:00",
+  "releaseId": "2a031cbcd429fa5a",
+  "dataUpdated": "2026-12-28T10:15:22+08:00",
   "generatedFrom": "QMuse 发布投影（默认口径）",
   "tables": [
     {
       "name": "定价行情",
-      "count": 1803,
-      "countDeclared": 1803,
-      "note": "统一计价口径：人民币 / 百万 tokens ｜ 数据更新 2026-12-26",
+      "count": 1806,
+      "countDeclared": 1806,
+      "note": "统一计价口径：人民币 / 百万 tokens ｜ 数据更新 2026-12-28",
       "columns": [
         {
           "name": "供应商",
