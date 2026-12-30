@@ -1,9 +1,9 @@
 # TokenBuddy Data
 
-TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照（数据截至 **2026-12-28**）。
+TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照（数据截至 **2026-12-30**）。
 
 - 网站：https://jdnozpr0zs2k.app.qmuse.pub
-- 数据版本：`2a031cbcd429fa5a` · 更新时间：`2026-12-28T10:15:22+08:00`
+- 数据版本：`63e68eecd72f7141` · 更新时间：`2026-12-30T10:42:36+08:00`
 - 更新频率：跟随站点数据更新（通常每日），每次同步打一个 tag。
 - 在线静态接口（QMuse 静态域，开放 CORS）：`https://jdnozpr0zs2k.app.qmuse.pub/data/open/<表名>.json`、`https://jdnozpr0zs2k.app.qmuse.pub/data/open/meta.json`
 
@@ -13,6 +13,8 @@ TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照�
 |---|---:|---|---|
 | 定价行情 | 1806 | [`data/定价行情.json`](data/定价行情.json) | [`data/定价行情.csv`](data/定价行情.csv) |
 | 模型信息 | 220 | [`data/模型信息.json`](data/模型信息.json) | [`data/模型信息.csv`](data/模型信息.csv) |
+| 多模态模型 | 11 | [`data/多模态模型.json`](data/多模态模型.json) | [`data/多模态模型.csv`](data/多模态模型.csv) |
+| 多模态行情 | 21 | [`data/多模态行情.json`](data/多模态行情.json) | [`data/多模态行情.csv`](data/多模态行情.csv) |
 | 口径 | 5 | [`data/口径.json`](data/口径.json) | [`data/口径.csv`](data/口径.csv) |
 | 活动 | 28 | [`data/活动.json`](data/活动.json) | [`data/活动.csv`](data/活动.csv) |
 
@@ -111,6 +113,38 @@ jsDelivr 加速当前使用 `@main`（非语义化 tag 在 jsDelivr 上可能解
 - `AIHOT评分`（number）：aihot.news 共识评分（评分基准默认源）：53 项第三方实测×15 家机构加权，厂商自报不计；50 分=参照模型平均水平，每 15 分约一个标准差，非百分比；空=榜单未收录。
 - `模型键`（formula）（公式 `LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(p."模型", '-', ''), ' ', ''), '.', ''), '_', ''), '/', ''), '(', ''), ')', ''), '+', '')) || (SELECT '')`）
 - `模型`（text）
+
+### 多模态模型（11 行）
+
+StepFun 音频模型能力档案；价格见多模态定价。
+
+- `API ID`（text）
+- `厂商`（text）
+- `能力类型`（enum）
+- `输入`（text）
+- `输出`（text）
+- `官方链接`（link）
+- `备注`（text）
+- `链接`（formula）（公式 `(SELECT '点击跳转')`）
+- `模型`（text）
+
+### 多模态行情（21 行）
+
+StepFun 音频模型官方按量价格；模型信息随行情表展示。
+
+- `模型`（text）
+- `API ID`（formula）（公式 `(SELECT "API ID" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
+- `能力类型`（formula）（公式 `(SELECT "能力类型" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
+- `输入`（formula）（公式 `(SELECT "输入" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
+- `输出`（formula）（公式 `(SELECT "输出" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
+- `计费项`（text）
+- `计价方式`（enum）
+- `计价单位`（enum）
+- `单价`（number）
+- `官方链接`（link）（公式 `(SELECT "官方链接" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
+- `备注`（text）
+- `链接`（formula）（公式 `(SELECT '点击跳转')`）
+- `编号`（text）
 
 ### 口径（5 行）
 

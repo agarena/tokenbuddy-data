@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "https://jdnozpr0zs2k.app.qmuse.pub",
-  "releaseId": "2a031cbcd429fa5a",
-  "dataUpdated": "2026-12-28T10:15:22+08:00",
+  "releaseId": "63e68eecd72f7141",
+  "dataUpdated": "2026-12-30T10:42:36+08:00",
   "generatedFrom": "QMuse 发布投影（默认口径）",
   "tables": [
     {
@@ -343,6 +343,117 @@
         },
         {
           "name": "模型",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "多模态模型",
+      "count": 11,
+      "countDeclared": 11,
+      "note": "StepFun 音频模型能力档案；价格见多模态定价。",
+      "columns": [
+        {
+          "name": "API ID",
+          "type": "text"
+        },
+        {
+          "name": "厂商",
+          "type": "text"
+        },
+        {
+          "name": "能力类型",
+          "type": "enum"
+        },
+        {
+          "name": "输入",
+          "type": "text"
+        },
+        {
+          "name": "输出",
+          "type": "text"
+        },
+        {
+          "name": "官方链接",
+          "type": "link"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        },
+        {
+          "name": "链接",
+          "type": "formula",
+          "formula": "(SELECT '点击跳转')"
+        },
+        {
+          "name": "模型",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "多模态行情",
+      "count": 21,
+      "countDeclared": 21,
+      "note": "StepFun 音频模型官方按量价格；模型信息随行情表展示。",
+      "columns": [
+        {
+          "name": "模型",
+          "type": "text"
+        },
+        {
+          "name": "API ID",
+          "type": "formula",
+          "formula": "(SELECT \"API ID\" FROM \"p_多模态模型\" WHERE \"模型\" = p.\"模型\")"
+        },
+        {
+          "name": "能力类型",
+          "type": "formula",
+          "formula": "(SELECT \"能力类型\" FROM \"p_多模态模型\" WHERE \"模型\" = p.\"模型\")"
+        },
+        {
+          "name": "输入",
+          "type": "formula",
+          "formula": "(SELECT \"输入\" FROM \"p_多模态模型\" WHERE \"模型\" = p.\"模型\")"
+        },
+        {
+          "name": "输出",
+          "type": "formula",
+          "formula": "(SELECT \"输出\" FROM \"p_多模态模型\" WHERE \"模型\" = p.\"模型\")"
+        },
+        {
+          "name": "计费项",
+          "type": "text"
+        },
+        {
+          "name": "计价方式",
+          "type": "enum"
+        },
+        {
+          "name": "计价单位",
+          "type": "enum"
+        },
+        {
+          "name": "单价",
+          "type": "number"
+        },
+        {
+          "name": "官方链接",
+          "type": "link",
+          "formula": "(SELECT \"官方链接\" FROM \"p_多模态模型\" WHERE \"模型\" = p.\"模型\")"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        },
+        {
+          "name": "链接",
+          "type": "formula",
+          "formula": "(SELECT '点击跳转')"
+        },
+        {
+          "name": "编号",
           "type": "text"
         }
       ]

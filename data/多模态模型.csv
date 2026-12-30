@@ -1,0 +1,12 @@
+﻿API ID,厂商,能力类型,输入,输出,官方链接,备注,链接,模型
+stepaudio-2.5-asr,阶跃星辰,语音识别,音,文,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-asr,,点击跳转,StepAudio 2.5 ASR
+stepaudio-2.5-chat,阶跃星辰,语音对话,文/音,文,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-chat,,点击跳转,StepAudio 2.5 Chat
+stepaudio-2.5-realtime,阶跃星辰,实时语音,音,音,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-realtime,官方迁移页标注 2026-12-24 下线，模型页与价格页仍保留，下线状态待确认。,点击跳转,StepAudio 2.5 Realtime
+stepaudio-2.5-tts,阶跃星辰,语音合成,文/音,音,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-tts,,点击跳转,StepAudio 2.5 TTS
+stepaudio-3-asr,阶跃星辰,语音识别,音,文,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr,,点击跳转,StepAudio 3 ASR
+stepaudio-3-asr-max,阶跃星辰,语音识别,音,文,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr,无独立模型页，官方文档列于 StepAudio 3 ASR 页内。,点击跳转,StepAudio 3 ASR Max
+stepaudio-3-chat,阶跃星辰,语音对话,文/音,文,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-realtime#stepaudio-3-chat,无独立模型页，官方链接指向 StepAudio 3 Realtime 页的 Chat 锚点。,点击跳转,StepAudio 3 Chat
+stepaudio-3-gen,阶跃星辰,声音设计,文,综合音频,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-gen,,点击跳转,StepAudio 3 Gen
+stepaudio-3-music,阶跃星辰,音乐生成,文/音,音乐,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-music,,点击跳转,StepAudio 3 Music
+stepaudio-3-realtime,阶跃星辰,实时语音,音,音,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-realtime,WebSocket 全双工，支持自然打断。,点击跳转,StepAudio 3 Realtime
+stepaudio-3-tts,阶跃星辰,语音合成,文/音,音,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-tts,,点击跳转,StepAudio 3 TTS

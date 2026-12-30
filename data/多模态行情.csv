@@ -1,0 +1,22 @@
+﻿模型,API ID,能力类型,输入,输出,计费项,计价方式,计价单位,单价,官方链接,备注,链接,编号
+StepAudio 3 Realtime,stepaudio-3-realtime,实时语音,音,音,实时语音,按时长,分钟,0.65,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-realtime,官方 0.65 元/会话分钟,点击跳转,10001
+StepAudio 3 TTS,stepaudio-3-tts,语音合成,文/音,音,合成,按字符,百万字符,95,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-tts,1 英文字母=1 字符，1 日文字符=2.5 字符，1 汉字=3 字符，数字/标点/空格=1 字符,点击跳转,10002
+StepAudio 3 TTS,stepaudio-3-tts,语音合成,文/音,音,复刻,按次,次,10,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-tts,每个音色,点击跳转,10003
+StepAudio 3 TTS,stepaudio-3-tts,语音合成,文/音,音,设计,按次,次,10,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-tts,每个音色,点击跳转,10004
+StepAudio 3 Gen,stepaudio-3-gen,声音设计,文,综合音频,音频生成,按字符,百万字符,95,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-gen,1 英文字母=1 字符，1 日文字符=2.5 字符，1 汉字=3 字符，数字/标点/空格=1 字符,点击跳转,10005
+StepAudio 3 Music,stepaudio-3-music,音乐生成,文/音,音乐,无音频输入,按时长,分钟,0.26666667,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-music,官方 16.00 元/输出音频小时,点击跳转,10006
+StepAudio 3 Music,stepaudio-3-music,音乐生成,文/音,音乐,有音频输入,按时长,分钟,0.53333333,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-music,官方 32.00 元/输出音频小时,点击跳转,10007
+StepAudio 3 ASR,stepaudio-3-asr,语音识别,音,文,语音识别,按时长,分钟,0.00583333,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr,官方 0.35 元/小时,点击跳转,10008
+StepAudio 3 ASR Max,stepaudio-3-asr-max,语音识别,音,文,语音识别,按时长,分钟,0.125,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr,官方 7.50 元/小时,点击跳转,10009
+StepAudio 3 Chat,stepaudio-3-chat,语音对话,文/音,文,输入（未命中）,按Token,百万Token,2.7,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-realtime#stepaudio-3-chat,,点击跳转,10010
+StepAudio 3 Chat,stepaudio-3-chat,语音对话,文/音,文,输入（命中）,按Token,百万Token,0.7,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-realtime#stepaudio-3-chat,,点击跳转,10011
+StepAudio 3 Chat,stepaudio-3-chat,语音对话,文/音,文,输出,按Token,百万Token,22,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-realtime#stepaudio-3-chat,,点击跳转,10012
+StepAudio 2.5 Realtime,stepaudio-2.5-realtime,实时语音,音,音,输入（未命中）,按Token,百万Token,13,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-realtime,官方迁移页标注 2026-12-24 下线，模型页与价格页仍保留，下线状态待确认。,点击跳转,10013
+StepAudio 2.5 Realtime,stepaudio-2.5-realtime,实时语音,音,音,输入（命中）,按Token,百万Token,3,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-realtime,官方迁移页标注 2026-12-24 下线，模型页与价格页仍保留，下线状态待确认。,点击跳转,10014
+StepAudio 2.5 Realtime,stepaudio-2.5-realtime,实时语音,音,音,输出,按Token,百万Token,90,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-realtime,官方迁移页标注 2026-12-24 下线，模型页与价格页仍保留，下线状态待确认。,点击跳转,10015
+StepAudio 2.5 Chat,stepaudio-2.5-chat,语音对话,文/音,文,输入（未命中）,按Token,百万Token,13,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-chat,,点击跳转,10016
+StepAudio 2.5 Chat,stepaudio-2.5-chat,语音对话,文/音,文,输入（命中）,按Token,百万Token,3,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-chat,,点击跳转,10017
+StepAudio 2.5 Chat,stepaudio-2.5-chat,语音对话,文/音,文,输出,按Token,百万Token,32,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-chat,,点击跳转,10018
+StepAudio 2.5 TTS,stepaudio-2.5-tts,语音合成,文/音,音,合成,按字符,百万字符,580,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-tts,1 汉字=1 字符，2 英文字母=1 字符，2 标点=1 字符,点击跳转,10019
+StepAudio 2.5 TTS,stepaudio-2.5-tts,语音合成,文/音,音,复刻/设计,按次,次,10,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-tts,每个音色,点击跳转,10020
+StepAudio 2.5 ASR,stepaudio-2.5-asr,语音识别,音,文,语音识别,按时长,分钟,0.0075,https://platform.stepfun.com/docs/zh/guides/models/stepaudio-2.5-asr,官方 0.45 元/小时,点击跳转,10021
