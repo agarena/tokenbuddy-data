@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "https://jdnozpr0zs2k.app.qmuse.pub",
-  "releaseId": "63e68eecd72f7141",
-  "dataUpdated": "2026-12-30T10:42:36+08:00",
+  "releaseId": "40b4690d9181264b",
+  "dataUpdated": "2026-12-30T11:18:24+08:00",
   "generatedFrom": "QMuse 发布投影（默认口径）",
   "tables": [
     {
@@ -394,10 +394,22 @@
     },
     {
       "name": "多模态行情",
-      "count": 21,
-      "countDeclared": 21,
-      "note": "StepFun 音频模型官方按量价格；模型信息随行情表展示。",
+      "count": 210,
+      "countDeclared": 210,
+      "note": "StepFun API 按量价 + Step Plan 套餐折算价，倍率对标官方 API 原价；模型信息随行情表展示。",
       "columns": [
+        {
+          "name": "供应商",
+          "type": "text"
+        },
+        {
+          "name": "套餐",
+          "type": "text"
+        },
+        {
+          "name": "计费周期",
+          "type": "text"
+        },
         {
           "name": "模型",
           "type": "text"
@@ -437,6 +449,20 @@
         {
           "name": "单价",
           "type": "number"
+        },
+        {
+          "name": "官方API原价",
+          "type": "formula",
+          "formula": "(SELECT \"单价\" FROM \"p_多模态行情\" WHERE \"供应商\"='StepFun API' AND \"模型\"=p.\"模型\" AND \"计费项\"=p.\"计费项\" AND \"计价方式\"=p.\"计价方式\" AND \"计价单位\"=p.\"计价单位\")"
+        },
+        {
+          "name": "每月实付",
+          "type": "number"
+        },
+        {
+          "name": "倍率",
+          "type": "formula",
+          "formula": "CASE WHEN p.\"单价\" > 0 THEN (SELECT \"单价\" FROM \"p_多模态行情\" WHERE \"供应商\"='StepFun API' AND \"模型\"=p.\"模型\" AND \"计费项\"=p.\"计费项\" AND \"计价方式\"=p.\"计价方式\" AND \"计价单位\"=p.\"计价单位\") / p.\"单价\" ELSE NULL END"
         },
         {
           "name": "官方链接",

@@ -3,7 +3,7 @@
 TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照（数据截至 **2026-12-30**）。
 
 - 网站：https://jdnozpr0zs2k.app.qmuse.pub
-- 数据版本：`63e68eecd72f7141` · 更新时间：`2026-12-30T10:42:36+08:00`
+- 数据版本：`40b4690d9181264b` · 更新时间：`2026-12-30T11:18:24+08:00`
 - 更新频率：跟随站点数据更新（通常每日），每次同步打一个 tag。
 - 在线静态接口（QMuse 静态域，开放 CORS）：`https://jdnozpr0zs2k.app.qmuse.pub/data/open/<表名>.json`、`https://jdnozpr0zs2k.app.qmuse.pub/data/open/meta.json`
 
@@ -14,7 +14,7 @@ TokenBuddy 公开数据——AI 模型 API 定价与套餐整理的公开快照�
 | 定价行情 | 1806 | [`data/定价行情.json`](data/定价行情.json) | [`data/定价行情.csv`](data/定价行情.csv) |
 | 模型信息 | 220 | [`data/模型信息.json`](data/模型信息.json) | [`data/模型信息.csv`](data/模型信息.csv) |
 | 多模态模型 | 11 | [`data/多模态模型.json`](data/多模态模型.json) | [`data/多模态模型.csv`](data/多模态模型.csv) |
-| 多模态行情 | 21 | [`data/多模态行情.json`](data/多模态行情.json) | [`data/多模态行情.csv`](data/多模态行情.csv) |
+| 多模态行情 | 210 | [`data/多模态行情.json`](data/多模态行情.json) | [`data/多模态行情.csv`](data/多模态行情.csv) |
 | 口径 | 5 | [`data/口径.json`](data/口径.json) | [`data/口径.csv`](data/口径.csv) |
 | 活动 | 28 | [`data/活动.json`](data/活动.json) | [`data/活动.csv`](data/活动.csv) |
 
@@ -128,10 +128,13 @@ StepFun 音频模型能力档案；价格见多模态定价。
 - `链接`（formula）（公式 `(SELECT '点击跳转')`）
 - `模型`（text）
 
-### 多模态行情（21 行）
+### 多模态行情（210 行）
 
-StepFun 音频模型官方按量价格；模型信息随行情表展示。
+StepFun API 按量价 + Step Plan 套餐折算价，倍率对标官方 API 原价；模型信息随行情表展示。
 
+- `供应商`（text）
+- `套餐`（text）
+- `计费周期`（text）
 - `模型`（text）
 - `API ID`（formula）（公式 `(SELECT "API ID" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
 - `能力类型`（formula）（公式 `(SELECT "能力类型" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
@@ -141,6 +144,9 @@ StepFun 音频模型官方按量价格；模型信息随行情表展示。
 - `计价方式`（enum）
 - `计价单位`（enum）
 - `单价`（number）
+- `官方API原价`（formula）（公式 `(SELECT "单价" FROM "p_多模态行情" WHERE "供应商"='StepFun API' AND "模型"=p."模型" AND "计费项"=p."计费项" AND "计价方式"=p."计价方式" AND "计价单位"=p."计价单位")`）
+- `每月实付`（number）
+- `倍率`（formula）（公式 `CASE WHEN p."单价" > 0 THEN (SELECT "单价" FROM "p_多模态行情" WHERE "供应商"='StepFun API' AND "模型"=p."模型" AND "计费项"=p."计费项" AND "计价方式"=p."计价方式" AND "计价单位"=p."计价单位") / p."单价" ELSE NULL END`）
 - `官方链接`（link）（公式 `(SELECT "官方链接" FROM "p_多模态模型" WHERE "模型" = p."模型")`）
 - `备注`（text）
 - `链接`（formula）（公式 `(SELECT '点击跳转')`）
